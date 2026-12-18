@@ -31,6 +31,9 @@ let winflower1 = false;
 let winflower2 = false; 
 let winflower3 = false;
 
+let cloud1;
+let cloud2;
+let cloud3;
 
 
 //loading all the fonts and pictures :3
@@ -45,6 +48,9 @@ function preload() {
 
 function setup() {
   createCanvas(cSW, cSH);
+  cloud1 = new Cloud();
+  cloud2 = new Cloud();
+  cloud3 = new Cloud();
 }
 
 function draw() {
@@ -194,6 +200,12 @@ function instructions(){
 
 function drawGame(){
   
+  cloud1.create();
+  cloud2.create();
+  cloud3.create();
+  cloud1.move();
+  cloud2.move();
+  cloud3.move();
   hills();
   
   stems();
@@ -270,4 +282,29 @@ function flowerImage2(){
 }
 function flowerImage3(){
   image(flower, cSW*1/2-50, cSH-400, 120, 120);
+}
+
+
+class Cloud {
+  constructor() {
+    this.x = random(displayWidth/2);
+    this.y = random(displayHeight/2);
+    this.length = random(40, 100);
+    this.m = 0;
+  }
+
+  create() {
+    rect(this.x + this.m, this.y, this.length + 100, this.length, 40);
+    circle(this.x + this.m + 40, this.y, this.length);
+    circle(this.x + this.m + 85, this.y, this.length + 30);
+  }
+
+  move() {
+    if (this.x + this.m < displayWidth/2) {
+      this.m = this.m + 2;
+    } else {
+      this.m = this.m - displayWidth/1.5;
+      this.y = random(displayHeight/2);
+    }
+  }
 }
