@@ -1,7 +1,7 @@
 let cW = 800;
 let cH = 800;
 
-let state = "startScreen"; //Jolie taught me how to save states as Strings rather than have them be 
+let state = "startScreen"; //Jolie taught me how to save states as Strings 
 
 let cloud1;
 let cluod2;
@@ -14,12 +14,16 @@ let flufffont;
 let plantfont;
 let butterfly;
 let endScreen;
+let bg;
+let music;
 
 function preload(){
   flufffont = loadFont('Fonts/Fluff.ttf');
   plantfont = loadFont('Fonts/Plant.ttf');
   butterfly = loadImage ('Images/butterfly.png');
   endScreen = loadImage ('Images/EndScreen.gif');
+  bg = loadImage ('Images/backGround.gif');
+  music = loadSound('Sounds/Music.mp3');
 }
 
 
@@ -87,14 +91,16 @@ function rules()
   fill(54, 143, 36);
   text ("Use the arrow keys to collect the pollen",cW/2, cH/2-100);
   text ("Collect 10 pieces of pollen to win!", cW/2, cH/2);
+  text ("Press *S* to start", cW/2, cH/2+100);
   pop;
 }
 
 
 //for the actual game section I had Jolie & Kate from ENT help me a great amount
 function game() {
-
-  background(102, 178, 255);
+  imageMode(CENTER);
+  bg.resize(800,800); 
+  image(bg, cW/2, cH/2);
   cloudB();
   butterflyP();
   //actual game section
@@ -106,12 +112,14 @@ function game() {
   player.x = constrain(player.x, player.w / 2, cW - player.w / 2);  //constrain to keep in the canvas from p5js reference
   player.y = constrain(player.y, player.h / 2, cH - player.h / 2);
 
-  // Draw the pollen and collect each piece when the player touches it.
+
   
-  //array code structure taken from pokorny's examples from his class github  \https://github.com/entertainmenttechnology/Pokorny-MTEC1201_D02-Fall2026/blob/main/examples/session%2011-02%20-%20OOP%202/sketch.js
+  //array code structure taken from pokorny's examples from his class github  https://github.com/entertainmenttechnology/Pokorny-MTEC1201_D02-Fall2026/blob/main/examples/session%2011-02%20-%20OOP%202/sketch.js
   fill(255, 220, 0);
   for (let i = pollen.length - 1; i >= 0; i--) {
     const pollenP = pollen[i];
+    stroke (237, 184, 24);
+    strokeWeight(5);
     ellipse(pollenP.x, pollenP.y, pollenP.r * 2, pollenP.r * 2);
     if (dist(player.x, player.y, pollenP.x, pollenP.y) < pollenP.r + player.w / 2) {
       pollen.splice(i, 1); //my friend more familiar w coding sent me to https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice to learn how to get my desired goal
@@ -172,7 +180,7 @@ class Cloud {
       this.y = random(cH/2)
     }
   }
-//cloud code taken from coding train classes video submissions https://editor.p5js.org/renatazp/sketches/90ib3QZlh 
+//cloud code taken and altered from coding train classes video submissions https://editor.p5js.org/renatazp/sketches/90ib3QZlh 
 
 }
 
@@ -200,6 +208,7 @@ function gameOver (){
 function keyPressed(){
   if (key === 's'){
     if (state == "startScreen"){
+      music.play();
       state = "rules";
     }
     else if (state == "rules"){
@@ -210,6 +219,7 @@ function keyPressed(){
     else if (state=="gameOver"){
       state = "startScreen";
       score = 0;
+      music.stop();
     }
   }
 }
